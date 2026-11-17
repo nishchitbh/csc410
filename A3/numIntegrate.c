@@ -12,7 +12,7 @@ double trapezoidalRule()
 {
     double h = 1.0 / N;
     double sum = (f(0.0) + f(1.0)) / 2.0;
-#pragma omp parallel for num_threads(2) reduction(+ : sum)
+#pragma omp parallel for reduction(+ : sum)
     for (int i = 1; i < N; i++)
     {
         double x = i * h;

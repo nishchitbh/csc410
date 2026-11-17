@@ -19,7 +19,7 @@ void solveNQueensUtil(int board[], int col, int n)
 {
     if (col == n)
     {
-#pragma omp critical
+        #pragma omp critical
         {
             for (int i = 0; i < n; i++)
                 printf("%d ", board[i]);
@@ -31,18 +31,17 @@ void solveNQueensUtil(int board[], int col, int n)
 
     if (col == 0)
     {
-#pragma omp parallel for num_threads(4)
+        #pragma omp parallel for schedule(guided)
         for (int row = 0; row < n; row++)
         {
             int *localBoard = malloc(n * sizeof(int));
+
             if (localBoard == NULL)
                 continue;
 
-            for (int i = 0; i < n; i++)
-                localBoard[i] = board[i];
+            localBoard[0] = row;
 
-            localBoard[col] = row;
-            solveNQueensUtil(localBoard, col + 1, n);
+            solveNQueensUtil(localBoard, 1, n);
 
             free(localBoard);
         }
