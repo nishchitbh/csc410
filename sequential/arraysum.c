@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#define SIZE 100000
+#define SIZE 1000000000
 
 long long sumArray(int arr[], int size)
 {
