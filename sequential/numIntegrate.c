@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#define N 100000 // intervals
+#define N 1000000000 // intervals
 
 double f(double x)
 {
